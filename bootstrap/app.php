@@ -1,9 +1,11 @@
 <?php
 
+use App\Exceptions\BusinessException;
 use App\Http\Middleware\LogRequests;
 use Illuminate\Foundation\Application;
 use Illuminate\Foundation\Configuration\Exceptions;
 use Illuminate\Foundation\Configuration\Middleware;
+use Illuminate\Http\Request;
 
 return Application::configure(basePath: dirname(__DIR__))
     ->withRouting(
@@ -15,5 +17,11 @@ return Application::configure(basePath: dirname(__DIR__))
         $middleware->append(LogRequests::class);
     })
     ->withExceptions(function (Exceptions $exceptions) {
-        //
+        // Expected errors are not logged as failures
+        $exceptions->dontReport([BusinessException::class]);
+        $exceptions->dontReportDuplicates();
+
+        $exceptions->shouldRenderJsonWhen(
+            fn (Request $request, Throwable $e) => $request->is('api/*') || $request->expectsJson()
+        );
     })->create();
