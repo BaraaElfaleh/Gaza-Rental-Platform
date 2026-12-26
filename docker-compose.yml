@@ -1,18 +1,36 @@
 ﻿services:
   app:
-    build: .
+    build:
+      context: .
+      dockerfile: Dockerfile
     container_name: gaza_rental_app
+    restart: unless-stopped
+    working_dir: /var/www
     ports:
       - "8000:8000"
     volumes:
       - .:/var/www
+      - vendor_data:/var/www/vendor
+    environment:
+      APP_ENV: local
+      APP_DEBUG: "true"
+      APP_URL: http://localhost:8000
+      DB_CONNECTION: mysql
+      DB_HOST: db
+      DB_PORT: 3306
+      DB_DATABASE: gaza_rental
+      DB_USERNAME: root
+      DB_PASSWORD: secret
     depends_on:
-      - db
+      db:
+        condition: service_healthy
+    command: >
+      sh -c "php artisan serve --host=0.0.0.0 --port=8000"
 
   db:
     image: mysql:8.0
     container_name: gaza_rental_db
-    restart: always
+    restart: unless-stopped
     environment:
       MYSQL_DATABASE: gaza_rental
       MYSQL_ROOT_PASSWORD: secret
@@ -20,6 +38,26 @@
       - "3306:3306"
     volumes:
       - dbdata:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "127.0.0.1", "-uroot", "-psecret"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+      start_period: 20s
+
+  phpmyadmin:
+    image: phpmyadmin:latest
+    container_name: gaza_rental_phpmyadmin
+    restart: unless-stopped
+    depends_on:
+      db:
+        condition: service_healthy
+    ports:
+      - "8090:80"
+    environment:
+      PMA_HOST: db
+      PMA_PORT: 3306
 
 volumes:
   dbdata:
+  vendor_data:
