@@ -1,6 +1,13 @@
 <?php
 use Illuminate\Support\Facades\Route;
 
+// Language switch
+Route::get('/lang/{locale}', function (string $locale) {
+    session(['locale' => $locale]);
+
+    return back();
+})->whereIn('locale', ['ar', 'en']);
+
 // Public pages
 Route::view('/', 'public.home');
 Route::view('/properties', 'public.properties.index');
