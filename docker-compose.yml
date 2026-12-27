@@ -21,8 +21,14 @@
       DB_DATABASE: gaza_rental
       DB_USERNAME: root
       DB_PASSWORD: secret
+      CACHE_STORE: redis
+      REDIS_CLIENT: phpredis
+      REDIS_HOST: redis
+      REDIS_PORT: 6379
     depends_on:
       db:
+        condition: service_healthy
+      redis:
         condition: service_healthy
     command: >
       sh -c "php artisan serve --host=0.0.0.0 --port=8000"
@@ -57,6 +63,16 @@
     environment:
       PMA_HOST: db
       PMA_PORT: 3306
+
+  redis:
+    image: redis:7.4-alpine
+    container_name: gaza_rental_redis
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 10s
+      timeout: 3s
+      retries: 5
 
 volumes:
   dbdata:
