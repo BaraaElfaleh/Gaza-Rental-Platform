@@ -1,24 +1,88 @@
 (() => {
+  'use strict';
+
   const root = document.documentElement;
-  const savedTheme = localStorage.getItem('aqar-theme');
-  if (savedTheme) root.dataset.theme = savedTheme;
-  document.querySelectorAll('[data-theme-toggle]').forEach(btn => {
-    btn.addEventListener('click', () => {
-      const next = root.dataset.theme === 'dark' ? 'light' : 'dark';
-      root.dataset.theme = next;
-      localStorage.setItem('aqar-theme', next);
+  const storage = {
+    get(key) {
+      try { return window.localStorage.getItem(key); } catch (_) { return null; }
+    },
+    set(key, value) {
+      try { window.localStorage.setItem(key, value); } catch (_) { /* Storage may be disabled. */ }
+    }
+  };
+
+  // Theme preference
+  const savedTheme = storage.get('aqar-theme');
+  if (savedTheme === 'dark' || savedTheme === 'light') root.dataset.theme = savedTheme;
+
+  document.querySelectorAll('[data-theme-toggle]').forEach((button) => {
+    button.setAttribute('aria-pressed', String(root.dataset.theme === 'dark'));
+    button.addEventListener('click', () => {
+      const nextTheme = root.dataset.theme === 'dark' ? 'light' : 'dark';
+      root.dataset.theme = nextTheme;
+      storage.set('aqar-theme', nextTheme);
+      document.querySelectorAll('[data-theme-toggle]').forEach((toggle) => {
+        toggle.setAttribute('aria-pressed', String(nextTheme === 'dark'));
+      });
     });
   });
-  document.querySelectorAll('[data-menu-toggle]').forEach(btn => btn.addEventListener('click', () => {
-    document.querySelector('[data-menu]')?.classList.toggle('open');
-  }));
-  document.querySelectorAll('[data-sidebar-toggle]').forEach(btn => btn.addEventListener('click', () => {
-    document.querySelector('[data-sidebar]')?.classList.toggle('open');
-  }));
-  document.querySelectorAll('[data-favorite]').forEach(btn => btn.addEventListener('click', () => {
-    btn.classList.toggle('is-active');
-    btn.textContent = btn.classList.contains('is-active') ? '♥' : '♡';
-  }));
+
+  // Public mobile navigation
+  const menu = document.querySelector('[data-menu]');
+  document.querySelectorAll('[data-menu-toggle]').forEach((button) => {
+    button.setAttribute('aria-expanded', 'false');
+    button.addEventListener('click', () => {
+      if (!menu) return;
+      const isOpen = menu.classList.toggle('open');
+      button.setAttribute('aria-expanded', String(isOpen));
+      button.setAttribute('aria-label', isOpen ? 'Close menu' : 'Open menu');
+    });
+  });
+
+  // Dashboard sidebar
+  const sidebar = document.querySelector('[data-sidebar]');
+  document.querySelectorAll('[data-sidebar-toggle]').forEach((button) => {
+    button.setAttribute('aria-expanded', 'false');
+    button.addEventListener('click', () => {
+      if (!sidebar) return;
+      const isOpen = sidebar.classList.toggle('open');
+      button.setAttribute('aria-expanded', String(isOpen));
+    });
+  });
+
+  const closeNavigation = () => {
+    menu?.classList.remove('open');
+    sidebar?.classList.remove('open');
+    document.querySelectorAll('[data-menu-toggle],[data-sidebar-toggle]').forEach((button) => {
+      button.setAttribute('aria-expanded', 'false');
+    });
+  };
+
+  document.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape') closeNavigation();
+  });
+
+  document.addEventListener('click', (event) => {
+    const target = event.target;
+    if (!(target instanceof Element)) return;
+    if (menu?.classList.contains('open') &&
+        !target.closest('[data-menu]') && !target.closest('[data-menu-toggle]')) {
+      menu.classList.remove('open');
+      document.querySelectorAll('[data-menu-toggle]').forEach((button) => button.setAttribute('aria-expanded', 'false'));
+    }
+  });
+
+  // Visual favorite state (backend persistence can be connected separately)
+  document.querySelectorAll('[data-favorite]').forEach((button) => {
+    button.addEventListener('click', () => {
+      const active = button.classList.toggle('is-active');
+      button.textContent = active ? '♥' : '♡';
+      button.setAttribute('aria-pressed', String(active));
+      button.setAttribute('aria-label', active ? 'Remove from saved properties' : 'Save property');
+    });
+  });
+
+  // Assistant preview interaction
   const chatForm = document.querySelector('[data-chat-form]');
   chatForm?.addEventListener('submit', (event) => {
     event.preventDefault();
@@ -26,15 +90,18 @@
     const messages = document.querySelector('[data-chat-messages]');
     const value = input?.value.trim();
     if (!value || !messages) return;
-    const user = document.createElement('div');
-    user.className = 'chat-bubble';
-    user.textContent = value;
-    messages.appendChild(user);
-    const reply = document.createElement('div');
-    reply.className = 'chat-reply';
-    reply.textContent = 'Thanks! This is a UI demo. Connect this chat to your AI endpoint to return real property matches.';
-    messages.appendChild(reply);
+
+    const userMessage = document.createElement('div');
+    userMessage.className = 'chat-bubble';
+    userMessage.textContent = value;
+
+    const demoReply = document.createElement('div');
+    demoReply.className = 'chat-reply';
+    demoReply.textContent = 'Thanks! This is a preview. Connect the assistant to its service to receive live property suggestions.';
+
+    messages.append(userMessage, demoReply);
     input.value = '';
     messages.scrollTop = messages.scrollHeight;
+    input.focus();
   });
 })();

@@ -1,0 +1,23 @@
+/* Fixes on top of aqar.css */
+.property-card { position: relative; }
+.public-nav a, .side-link, .lang-link, .icon-btn { transition: color .2s, background-color .2s, transform .2s; }
+
+html[dir="rtl"] .search-panel label { border-right: 0; border-left: 1px solid #e8edf1; }
+html[dir="rtl"] .data-table th, html[dir="rtl"] .side-button { text-align: right; }
+html[dir="rtl"] .side-badge { margin-left: 0; margin-right: auto; }
+html[dir="rtl"] .side-link.active { box-shadow: inset -3px 0 var(--gold); }
+html[dir="rtl"] .chat-bubble { margin-left: 0; margin-right: auto; }
+html[dir="rtl"] h1, html[dir="rtl"] h2, html[dir="rtl"] .eyebrow { letter-spacing: 0; }
+
+@media (max-width: 720px) {
+    .public-nav { display: flex; opacity: 0; visibility: hidden; transform: translateY(-8px); transition: opacity .2s, transform .2s, visibility .2s; }
+    .public-nav.open { opacity: 1; visibility: visible; transform: none; }
+    .sidebar { left: 0; transform: translateX(-110%); transition: transform .25s ease; }
+    .sidebar.open { left: 0; transform: none; }
+    html[dir="rtl"] .sidebar { left: auto; right: 0; transform: translateX(110%); }
+    html[dir="rtl"] .sidebar.open { left: auto; transform: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    * { transition: none !important; scroll-behavior: auto !important; }
+}

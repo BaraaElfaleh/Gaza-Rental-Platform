@@ -12,7 +12,6 @@
         @endforeach
         <div class="sidebar-bottom">
             <div class="help-card"><span class="help-icon">✦</span><b>Need a hand?</b><p>Our support team is here to help.</p><a href="/contact">Contact support →</a></div>
-            <a class="side-link" href="/profile"><span class="side-icon">◎</span>My profile</a>
             <form method="POST" action="/logout">@csrf<button class="side-link side-button" type="submit"><span class="side-icon">↪</span>Sign out</button></form>
         </div>
     </aside>

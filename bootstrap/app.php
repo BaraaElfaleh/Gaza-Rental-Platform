@@ -15,6 +15,7 @@ return Application::configure(basePath: dirname(__DIR__))
     )
     ->withMiddleware(function (Middleware $middleware) {
         $middleware->append(LogRequests::class);
+        $middleware->web(append: [\App\Http\Middleware\SetLocale::class]);
         $middleware->alias([
             'cache.response' => \App\Http\Middleware\CacheResponse::class
         ]);
