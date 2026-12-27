@@ -15,6 +15,9 @@ return Application::configure(basePath: dirname(__DIR__))
     )
     ->withMiddleware(function (Middleware $middleware) {
         $middleware->append(LogRequests::class);
+        $middleware->alias([
+            'cache.response' => \App\Http\Middleware\CacheResponse::class
+        ]);
     })
     ->withExceptions(function (Exceptions $exceptions) {
         // Expected errors are not logged as failures
