@@ -1,4 +1,6 @@
 <?php
+use App\Http\Controllers\Admin\AddressController;
+use App\Http\Controllers\Admin\CityController;
 use App\Http\Controllers\AuthController;
 use Illuminate\Support\Facades\Route;
 
@@ -55,8 +57,11 @@ Route::middleware(['auth', 'role:landlord'])->group(function () {
 // Admin pages
 Route::middleware(['auth', 'role:admin'])->group(function () {
     Route::prefix('admin')->group(function () {
+        Route::resource('cities', CityController::class)->except('show')->names('admin.cities');
+        Route::resource('addresses', AddressController::class)->except('show')->names('admin.addresses');
+
         Route::view('/', 'admin.dashboard');
-        foreach (['properties','users','bookings','payments','cities','services','agents','contacts','reports','settings'] as $page) {
+        foreach (['properties','users','bookings','payments','services','agents','contacts','reports','settings'] as $page) {
             Route::view('/'.$page, 'admin.'.$page);
         }
     });
