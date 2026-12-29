@@ -9,8 +9,8 @@
     <div class="header-actions">
         <button class="icon-btn" data-theme-toggle title="Toggle theme">◐</button>
         <a class="lang-link" href="/lang/{{ app()->getLocale() === 'ar' ? 'en' : 'ar' }}">{{ app()->getLocale() === 'ar' ? 'English' : 'عربي' }}</a>
-        <a class="btn btn-ghost btn-sm" href="/login">{{ __('Sign in') }}</a>
-        <a class="btn btn-primary btn-sm" href="/register">{{ __('Get started') }}</a>
+        @guest<a class="btn btn-ghost btn-sm" href="/login">{{ __('Sign in') }}</a>
+        <a class="btn btn-primary btn-sm" href="/register">{{ __('Get started') }}</a>@else<a class="btn btn-ghost btn-sm" href="{{ auth()->user()->homePath() }}">{{ __('My account') }}</a><form method="POST" action="/logout">@csrf<button class="btn btn-primary btn-sm">{{ __('Sign out') }}</button></form>@endguest
     </div>
 </header>
 <main>@yield('page')</main>

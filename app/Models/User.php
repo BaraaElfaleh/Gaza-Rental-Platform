@@ -25,6 +25,15 @@ class User extends Authenticatable
         ];
     }
 
+    public function homePath(): string
+    {
+        return match ($this->role) {
+            'admin' => '/admin',
+            'landlord' => '/landlord',
+            default => '/tenant',
+        };
+    }
+
     public function hasRole(string ...$roles): bool
     {
         return in_array($this->role, $roles, true);
