@@ -16,8 +16,10 @@ return Application::configure(basePath: dirname(__DIR__))
     ->withMiddleware(function (Middleware $middleware) {
         $middleware->append(LogRequests::class);
         $middleware->web(append: [\App\Http\Middleware\SetLocale::class]);
+        $middleware->redirectUsersTo(fn (Request $request) => $request->user()->homePath());
         $middleware->alias([
-            'cache.response' => \App\Http\Middleware\CacheResponse::class
+            'cache.response' => \App\Http\Middleware\CacheResponse::class,
+            'role' => \App\Http\Middleware\EnsureRole::class,
         ]);
     })
     ->withExceptions(function (Exceptions $exceptions) {

@@ -59,5 +59,8 @@
     "Forgot password?": "نسيت كلمة المرور؟",
     "Email address": "البريد الإلكتروني",
     "Password": "كلمة المرور",
-    "Remember me": "تذكرني"
+    "Remember me": "تذكرني",
+    "Invalid email or password.": "البريد الإلكتروني أو كلمة المرور غير صحيحة.",
+    "My account": "حسابي",
+    "Sign out": "تسجيل الخروج"
 }
