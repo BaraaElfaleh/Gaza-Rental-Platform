@@ -81,5 +81,17 @@
     "Saved successfully.": "تم الحفظ بنجاح.",
     "Deleted successfully.": "تم الحذف بنجاح.",
     "This city has areas and cannot be deleted.": "لا يمكن حذف مدينة فيها مناطق.",
-    "This address is used by a property and cannot be deleted.": "لا يمكن حذف عنوان مربوط بعقار."
+    "This address is used by a property and cannot be deleted.": "لا يمكن حذف عنوان مربوط بعقار.",
+    "Users": "المستخدمون",
+    "Name": "الاسم",
+    "Role": "الدور",
+    "Status": "الحالة",
+    "Active": "فعال",
+    "Disabled": "معطل",
+    "Phone number": "رقم الجوال",
+    "admin": "مدير",
+    "landlord": "مؤجر",
+    "tenant": "مستأجر",
+    "Your account is disabled.": "حسابك معطل.",
+    "You cannot demote or disable your own account.": "لا يمكنك تعطيل حسابك أو تغيير دورك."
 }

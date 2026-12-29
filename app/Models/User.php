@@ -15,6 +15,9 @@ class User extends Authenticatable
     // 'role' is left out on purpose: set it explicitly in code, never from user input
     protected $fillable = ['name', 'email', 'password', 'phone'];
 
+    // Like 'role', 'is_active' is not fillable
+    protected $attributes = ['is_active' => true];
+
     protected $hidden = ['password', 'remember_token'];
 
     protected function casts(): array
@@ -22,6 +25,7 @@ class User extends Authenticatable
         return [
             'email_verified_at' => 'datetime',
             'password' => 'hashed',
+            'is_active' => 'boolean',
         ];
     }
 

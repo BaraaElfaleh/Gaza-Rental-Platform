@@ -27,7 +27,7 @@ class AuthController extends Controller
 
     public function login(LoginRequest $request): RedirectResponse
     {
-        if (! Auth::attempt($request->validated(), $request->boolean('remember'))) {
+        if (! Auth::attempt($request->validated() + ['is_active' => true], $request->boolean('remember'))) {
             throw ValidationException::withMessages(['email' => __('Invalid email or password.')]);
         }
 
