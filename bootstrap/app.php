@@ -14,6 +14,8 @@ return Application::configure(basePath: dirname(__DIR__))
         health: '/up',
     )
     ->withMiddleware(function (Middleware $middleware) {
+        // Render terminates HTTPS in front of the app
+        $middleware->trustProxies(at: '*');
         $middleware->append(LogRequests::class);
         $middleware->web(append: [\App\Http\Middleware\SetLocale::class, \App\Http\Middleware\EnsureActive::class]);
         $middleware->redirectUsersTo(fn (Request $request) => $request->user()->homePath());
