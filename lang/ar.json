@@ -93,5 +93,9 @@
     "landlord": "مؤجر",
     "tenant": "مستأجر",
     "Your account is disabled.": "حسابك معطل.",
-    "You cannot demote or disable your own account.": "لا يمكنك تعطيل حسابك أو تغيير دورك."
+    "You cannot demote or disable your own account.": "لا يمكنك تعطيل حسابك أو تغيير دورك.",
+    "Sliders": "شرائح العرض",
+    "Image": "الصورة",
+    "Title": "العنوان",
+    "Description": "الوصف"
 }

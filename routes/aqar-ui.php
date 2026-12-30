@@ -1,6 +1,7 @@
 <?php
 use App\Http\Controllers\Admin\AddressController;
 use App\Http\Controllers\Admin\CityController;
+use App\Http\Controllers\Admin\SliderController;
 use App\Http\Controllers\Admin\UserController;
 use App\Http\Controllers\AuthController;
 use Illuminate\Support\Facades\Route;
@@ -13,7 +14,9 @@ Route::get('/lang/{locale}', function (string $locale) {
 })->whereIn('locale', ['ar', 'en']);
 
 // Public pages
-Route::view('/', 'public.home');
+Route::get('/', function () {
+    return view('public.home', ['sliders' => \App\Models\Slider::latest('id')->take(5)->get()]);
+});
 Route::view('/properties', 'public.properties.index');
 Route::view('/properties/{id}', 'public.properties.show');
 Route::view('/about', 'public.about');
@@ -62,6 +65,8 @@ Route::middleware(['auth', 'role:admin'])->group(function () {
         Route::resource('addresses', AddressController::class)->except('show')->names('admin.addresses');
 
         Route::resource('users', UserController::class)->only(['index', 'edit', 'update'])->names('admin.users');
+
+        Route::resource('sliders', SliderController::class)->except('show')->names('admin.sliders');
 
         Route::view('/', 'admin.dashboard');
         foreach (['properties','bookings','payments','services','agents','contacts','reports','settings'] as $page) {

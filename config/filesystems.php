@@ -28,6 +28,9 @@ return [
     |
     */
 
+    // Disk for user uploads: 'public' locally, 's3' later
+    'uploads' => env('UPLOADS_DISK', 'public'),
+
     'disks' => [
 
         'local' => [
