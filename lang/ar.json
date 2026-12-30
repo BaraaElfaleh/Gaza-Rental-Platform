@@ -97,5 +97,13 @@
     "Sliders": "شرائح العرض",
     "Image": "الصورة",
     "Title": "العنوان",
-    "Description": "الوصف"
+    "Description": "الوصف",
+    "Drop an image here or click to choose": "اسحب صورة هنا أو اضغط للاختيار",
+    "Profile": "الملف الشخصي",
+    "Overview": "نظرة عامة",
+    "Current password": "كلمة المرور الحالية",
+    "New password": "كلمة المرور الجديدة",
+    "Confirm password": "تأكيد كلمة المرور",
+    "Update password": "تغيير كلمة المرور",
+    "Bookings": "الحجوزات"
 }

@@ -4,6 +4,7 @@ use App\Http\Controllers\Admin\CityController;
 use App\Http\Controllers\Admin\SliderController;
 use App\Http\Controllers\Admin\UserController;
 use App\Http\Controllers\AuthController;
+use App\Http\Controllers\ProfileController;
 use Illuminate\Support\Facades\Route;
 
 // Language switch
@@ -27,11 +28,16 @@ Route::view('/assistant', 'public.assistant');
 Route::middleware('guest')->group(function () {
     Route::view('/login', 'auth.login')->name('login');
     Route::view('/register', 'auth.register')->name('register');
-    Route::view('/forgot-password', 'auth.forgot-password');
     Route::post('/login', [AuthController::class, 'login'])->middleware('throttle:5,1');
     Route::post('/register', [AuthController::class, 'register'])->middleware('throttle:5,1');
 });
 Route::post('/logout', [AuthController::class, 'logout'])->middleware('auth')->name('logout');
+
+// Own account, any role
+Route::middleware('auth')->group(function () {
+    Route::put('/profile', [ProfileController::class, 'update']);
+    Route::put('/profile/password', [ProfileController::class, 'password']);
+});
 
 // Tenant pages
 Route::middleware(['auth', 'role:tenant'])->group(function () {
@@ -41,7 +47,7 @@ Route::middleware(['auth', 'role:tenant'])->group(function () {
     Route::view('/tenant/payments', 'tenant.payments');
     Route::view('/tenant/favorites', 'tenant.favorites');
     Route::view('/tenant/reviews', 'tenant.reviews');
-    Route::view('/tenant/profile', 'tenant.profile');
+    Route::get('/tenant/profile', [ProfileController::class, 'edit']);
 });
 
 // Landlord pages
@@ -55,7 +61,7 @@ Route::middleware(['auth', 'role:landlord'])->group(function () {
     Route::view('/landlord/promotions', 'landlord.promotions');
     Route::view('/landlord/ads', 'landlord.ads');
     Route::view('/landlord/reviews', 'landlord.reviews');
-    Route::view('/landlord/profile', 'landlord.profile');
+    Route::get('/landlord/profile', [ProfileController::class, 'edit']);
 });
 
 // Admin pages
