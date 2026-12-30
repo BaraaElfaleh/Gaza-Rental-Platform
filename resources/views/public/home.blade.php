@@ -8,7 +8,7 @@
         <h1><em>{{ __('Find a place to call yours.') }}</em></h1>
         <p>{{ __('Explore trusted rentals, compare your options and book your next stay with confidence.') }}</p>
         <form class="search-panel" action="/properties" method="GET">
-            <label><small>{{ __('LOCATION') }}</small><select name="city"><option value="">{{ __('Any city') }}</option><option value="Gaza">{{ __('Gaza') }}</option><option value="Deir al-Balah">{{ __('Deir al-Balah') }}</option><option value="Khan Younis">{{ __('Khan Younis') }}</option></select></label>
+            <label><small>{{ __('LOCATION') }}</small><select name="city"><option value="">{{ __('Any city') }}</option>@foreach(\App\Models\City::orderBy('city_name')->get() as $city)<option value="{{ $city->code }}">{{ $city->city_name }}</option>@endforeach</select></label>
             <label><small>{{ __('PROPERTY TYPE') }}</small><select name="type"><option value="">{{ __('All types') }}</option><option value="Apartment">{{ __('Apartment') }}</option><option value="Villa">{{ __('Villa') }}</option><option value="Office">{{ __('Office') }}</option><option value="Land">{{ __('Land') }}</option></select></label>
             <label><small>{{ __('RENTAL PERIOD') }}</small><select name="period"><option value="">{{ __('Any period') }}</option><option value="Daily">{{ __('Daily') }}</option><option value="Monthly">{{ __('Monthly') }}</option><option value="Yearly">{{ __('Yearly') }}</option></select></label>
             <button class="btn btn-primary" type="submit">{{ __('⌕ Search properties') }}</button>

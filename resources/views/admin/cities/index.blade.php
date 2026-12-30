@@ -9,7 +9,7 @@
 <tbody>
 @forelse($items as $item)
 <tr><td>{{ $item->city_name }}</td><td>{{ $item->code }}</td><td>{{ $item->addresses_count }}</td><td><a class="btn btn-outline btn-sm" href="{{ route('admin.cities.edit', $item) }}">{{ __('Edit') }}</a>
-<form method="POST" action="{{ route('admin.cities.destroy', $item) }}" style="display:inline" onsubmit="return confirm(@js(__('Are you sure?')))">@csrf @method('DELETE')<button class="btn btn-outline btn-sm">{{ __('Delete') }}</button></form></td></tr>
+<form method="POST" action="{{ route('admin.cities.destroy', $item) }}" style="display:inline" data-confirm="{{ __('Are you sure?') }}" data-yes="{{ __('Delete') }}" data-no="{{ __('Cancel') }}">@csrf @method('DELETE')<button class="btn btn-danger btn-sm">{{ __('Delete') }}</button></form></td></tr>
 @empty
 <tr><td colspan="4">{{ __('No records found.') }}</td></tr>
 @endforelse

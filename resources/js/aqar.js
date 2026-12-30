@@ -1,3 +1,4 @@
+import './aqar-ui.js';
 (() => {
   'use strict';
 

@@ -9,7 +9,7 @@
 @forelse($items as $item)
 <tr><td>@if($item->image)<img src="{{ $item->imageUrl() }}" alt="" style="width:120px;height:60px;object-fit:cover">@else — @endif</td><td>{{ $item->title }}</td>
 <td><a class="btn btn-outline btn-sm" href="{{ route('admin.sliders.edit', $item) }}">{{ __('Edit') }}</a>
-<form method="POST" action="{{ route('admin.sliders.destroy', $item) }}" style="display:inline" onsubmit="return confirm(@js(__('Are you sure?')))">@csrf @method('DELETE')<button class="btn btn-outline btn-sm">{{ __('Delete') }}</button></form></td></tr>
+<form method="POST" action="{{ route('admin.sliders.destroy', $item) }}" style="display:inline" data-confirm="{{ __('Are you sure?') }}" data-yes="{{ __('Delete') }}" data-no="{{ __('Cancel') }}">@csrf @method('DELETE')<button class="btn btn-danger btn-sm">{{ __('Delete') }}</button></form></td></tr>
 @empty
 <tr><td colspan="3">{{ __('No records found.') }}</td></tr>
 @endforelse
