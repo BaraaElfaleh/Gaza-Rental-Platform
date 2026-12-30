@@ -14,6 +14,7 @@ class DatabaseSeeder extends Seeder
             CitySeeder::class,
             AddressSeeder::class,
             SliderSeeder::class,
+            ServiceSeeder::class,
         ]);
     }
 }
