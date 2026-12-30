@@ -14,6 +14,10 @@ class DatabaseSeeder extends Seeder
             CitySeeder::class,
             AddressSeeder::class,
             SliderSeeder::class,
+            PropertySeeder::class,
+            PropertyPriceSeeder::class,
+            PromotionSeeder::class,
+            AdSeeder::class,
         ]);
     }
 }
