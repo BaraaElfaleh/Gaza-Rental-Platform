@@ -105,5 +105,22 @@
     "New password": "كلمة المرور الجديدة",
     "Confirm password": "تأكيد كلمة المرور",
     "Update password": "تغيير كلمة المرور",
-    "Bookings": "الحجوزات"
+    "Bookings": "الحجوزات",
+    "Browse by type": "تصفح حسب النوع",
+    "Newest properties": "أحدث العقارات",
+    "View all": "عرض الكل",
+    "Studio": "استوديو",
+    "Rooms": "الغرف",
+    "Save property": "حفظ العقار",
+    "Tell us what you need.": "خبرنا شو بدك",
+    "Describe your ideal property and the assistant will help narrow down the options.": "اوصف العقار المناسب إلك والمساعد بساعدك تحدد الخيارات.",
+    "Search by title": "ابحث بالعنوان",
+    "Type": "النوع",
+    "Rental period": "مدة الإيجار",
+    "Apply filters": "تطبيق الفلاتر",
+    "No properties match.": "ما في عقارات مطابقة.",
+    "Clear filters": "امسح الفلاتر",
+    "Back to properties": "رجوع للعقارات",
+    "Email us at": "راسلنا على",
+    "Saving is not available yet": "الحفظ غير متاح حالياً"
 }
