@@ -6,7 +6,8 @@ use App\Http\Controllers\Admin\UserController;
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\ProfileController;
 use Illuminate\Support\Facades\Route;
-
+use App\Http\Controllers\Admin\ServiceController;
+use App\Models\Slider;
 // Language switch
 Route::get('/lang/{locale}', function (string $locale) {
     session(['locale' => $locale]);
@@ -16,7 +17,7 @@ Route::get('/lang/{locale}', function (string $locale) {
 
 // Public pages
 Route::get('/', function () {
-    return view('public.home', ['sliders' => \App\Models\Slider::latest('id')->take(5)->get()]);
+    return view('public.home', ['sliders' => Slider::latest('id')->take(5)->get()]);
 });
 Route::view('/properties', 'public.properties.index');
 Route::view('/properties/{id}', 'public.properties.show');
@@ -63,7 +64,7 @@ Route::middleware(['auth', 'role:landlord'])->group(function () {
     Route::view('/landlord/reviews', 'landlord.reviews');
     Route::get('/landlord/profile', [ProfileController::class, 'edit']);
 });
-
+Route::view('/ii', 'admin._layout');
 // Admin pages
 Route::middleware(['auth', 'role:admin'])->group(function () {
     Route::prefix('admin')->group(function () {
@@ -73,11 +74,12 @@ Route::middleware(['auth', 'role:admin'])->group(function () {
         Route::resource('users', UserController::class)->only(['index', 'edit', 'update'])->names('admin.users');
 
         Route::resource('sliders', SliderController::class)->except('show')->names('admin.sliders');
+        Route::resource('services', ServiceController::class)->names('admin.services');
 
         Route::view('/', 'admin.dashboard');
-        foreach (['properties','bookings','payments','services','agents','contacts','reports','settings'] as $page) {
+        foreach (['properties','bookings','payments','agents','contacts','reports','settings'] as $page) {
             Route::view('/'.$page, 'admin.'.$page);
         }
     });
+    
 });
-
