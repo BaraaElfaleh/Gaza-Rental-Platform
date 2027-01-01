@@ -106,3 +106,21 @@ import './aqar-ui.js';
     input.focus();
   });
 })();
+
+// Scroll reveal with staggered delay
+if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  const io = new IntersectionObserver((entries) => {
+    entries.filter((e) => e.isIntersecting).forEach((e, i) => {
+      const el = e.target;
+      el.style.transitionDelay = `${i * 180}ms`;
+      el.classList.add('in');
+      io.unobserve(el);
+      // Drop the reveal classes so hover effects are not delayed
+      setTimeout(() => { el.classList.remove('reveal', 'in'); el.style.transitionDelay = ''; }, 1200 + i * 180);
+    });
+  }, { threshold: 0.1 });
+  document.querySelectorAll('.block-head, .tile, .property-card, .feature > *, .filters').forEach((el) => {
+    el.classList.add('reveal');
+    io.observe(el);
+  });
+}

@@ -4,7 +4,7 @@
     <a class="brand" href="/"><span class="brand-mark">⌂</span><span>Aqar <b>عقار</b><small>{{ __('Find a place to belong') }}</small></span></a>
     <button class="mobile-menu-btn" data-menu-toggle aria-label="Open menu">☰</button>
     <nav class="public-nav" data-menu>
-        <a href="/">{{ __('Home') }}</a><a href="/properties">{{ __('Properties') }}</a><a href="/about">{{ __('About') }}</a><a href="/contact">{{ __('Contact') }}</a>
+        <a href="/" @if(request()->is('/')) aria-current="page" @endif>{{ __('Home') }}</a><a href="/properties" @if(request()->is('properties*')) aria-current="page" @endif>{{ __('Properties') }}</a><a href="/about" @if(request()->is('about*')) aria-current="page" @endif>{{ __('About') }}</a><a href="/contact" @if(request()->is('contact*')) aria-current="page" @endif>{{ __('Contact') }}</a>
     </nav>
     <div class="header-actions">
         <button class="icon-btn" data-theme-toggle title="Toggle theme">◐</button>
