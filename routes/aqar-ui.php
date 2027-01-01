@@ -1,11 +1,16 @@
 <?php
 use App\Http\Controllers\Admin\AddressController;
 use App\Http\Controllers\Admin\CityController;
+use App\Http\Controllers\Admin\ServiceController;
 use App\Http\Controllers\Admin\SliderController;
 use App\Http\Controllers\Admin\UserController;
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\ProfileController;
 use Illuminate\Support\Facades\Route;
+use App\Models\Slider;
+use App\Models\Property;
+use Illuminate\Http\Request;
+use App\Models\City;
 
 // Language switch
 Route::get('/lang/{locale}', function (string $locale) {
@@ -17,24 +22,24 @@ Route::get('/lang/{locale}', function (string $locale) {
 // Public pages
 Route::get('/', function () {
     return view('public.home', [
-        'sliders' => \App\Models\Slider::latest('id')->take(5)->get(),
-        'properties' => \App\Models\Property::with('address.city', 'prices')->where('status', 'available')->latest('id')->take(4)->get(),
+        'sliders' => Slider::latest('id')->take(5)->get(),
+        'properties' => Property::with('address.city', 'prices')->where('status', 'available')->latest('id')->take(4)->get(),
     ]);
 });
-Route::get('/properties', function (\Illuminate\Http\Request $request) {
-    $query = \App\Models\Property::with('address.city', 'prices')->where('status', 'available');
+Route::get('/properties', function (Request $request) {
+    $query = Property::with('address.city', 'prices')->where('status', 'available');
     if ($q = $request->string('q')->trim()->value()) $query->where('title', 'like', "%{$q}%");
     if ($type = $request->query('type')) $query->where('property_type', $type);
     if ($city = $request->query('city')) $query->whereHas('address.city', fn ($c) => $c->where('code', $city));
     if ($period = $request->query('period')) $query->whereHas('prices', fn ($p) => $p->where('rental_period', $period));
     return view('public.properties.index', [
         'properties' => $query->latest('id')->paginate(9)->withQueryString(),
-        'cities' => \App\Models\City::orderBy('city_name')->get(),
+        'cities' => City::orderBy('city_name')->get(),
     ]);
 });
 Route::get('/properties/{id}', function (int $id) {
     return view('public.properties.show', [
-        'property' => \App\Models\Property::with('address.city', 'prices')->where('status', 'available')->findOrFail($id),
+        'property' => Property::with('address.city', 'prices')->where('status', 'available')->findOrFail($id),
     ]);
 });
 Route::view('/about', 'public.about');
@@ -91,10 +96,11 @@ Route::middleware(['auth', 'role:admin'])->group(function () {
 
         Route::resource('sliders', SliderController::class)->except('show')->names('admin.sliders');
 
+        Route::resource('services', ServiceController::class)->names('admin.services');
+
         Route::view('/', 'admin.dashboard');
-        foreach (['properties','bookings','payments','services','agents','contacts','reports','settings'] as $page) {
+        foreach (['properties','bookings','payments','agents','contacts','reports','settings'] as $page) {
             Route::view('/'.$page, 'admin.'.$page);
         }
     });
 });
-

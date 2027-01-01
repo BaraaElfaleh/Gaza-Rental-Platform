@@ -122,5 +122,17 @@
     "Clear filters": "امسح الفلاتر",
     "Back to properties": "رجوع للعقارات",
     "Email us at": "راسلنا على",
-    "Saving is not available yet": "الحفظ غير متاح حالياً"
+    "Saving is not available yet": "الحفظ غير متاح حالياً",
+    "Services": "الخدمات",
+    "Services list": "جدول الخدمات",
+    "Add service": "إضافة خدمة",
+    "Edit service": "تعديل الخدمة",
+    "Service details": "تفاصيل الخدمة",
+    "Category": "التصنيف",
+    "Inactive": "غير فعال",
+    "Actions": "الإجراءات",
+    "View": "عرض",
+    "Back": "رجوع",
+    "This service is used in bookings and cannot be deleted.": "الخدمة مستخدمة في حجوزات ولا يمكن حذفها.",
+    "Something went wrong.": "حدث خطأ."
 }
