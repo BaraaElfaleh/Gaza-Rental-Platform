@@ -185,5 +185,6 @@
     "Account number": "رقم الحساب",
     "Payment": "الدفعة",
     "My bookings": "حجوزاتي",
-    "You have no bookings yet.": "ما عندك حجوزات لسا."
+    "You have no bookings yet.": "ما عندك حجوزات لسا.",
+        "You have no payments yet.": "ما عندك دفعات لسا."
 }

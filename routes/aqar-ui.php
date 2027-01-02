@@ -14,6 +14,7 @@ use App\Models\City;
 use App\Http\Controllers\Admin\BookingController;
 use App\Http\Controllers\Tenant\BookingController as TenantBookingController;
 use App\Http\Controllers\Admin\PaymentController;
+use App\Http\Controllers\Tenant\PaymentController as TenantPaymentController;
 
 // Language switch
 Route::get('/lang/{locale}', function (string $locale) {
@@ -71,7 +72,7 @@ Route::middleware(['auth', 'role:tenant'])->group(function () {
     Route::get('/tenant/properties/{id}/book', [TenantBookingController::class, 'create']);
     Route::post('/tenant/properties/{id}/book', [TenantBookingController::class, 'store']);
     Route::get('/tenant/booking/{id}', [TenantBookingController::class, 'show']);
-    Route::view('/tenant/payments', 'tenant.payments');
+    Route::get('/tenant/payments', [TenantPaymentController::class, 'index']);
     Route::view('/tenant/favorites', 'tenant.favorites');
     Route::view('/tenant/reviews', 'tenant.reviews');
     Route::get('/tenant/profile', [ProfileController::class, 'edit']);
