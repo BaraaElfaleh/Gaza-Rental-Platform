@@ -52,6 +52,21 @@ $navigation = [['label'=>'Overview','url'=>'/tenant','icon'=>'▦'], ['label'=>'
             @endforelse
         </div>
 
+        <label>{{ __('Payment method') }}
+            <select id="payment_method" onchange="showBankInfo()">
+                <option value="cash">{{ __('cash') }}</option>
+                <option value="bank_transfer">{{ __('bank_transfer') }}</option>
+            </select>
+        </label>
+
+        {{-- بتظهر بس لما يختار تحويل بنكي --}}
+                <p id="bank_info" class="muted" style="grid-column:1/-1; display:none">
+            {{ __('Transfer the amount to this account') }}<br>
+            {{ __('Bank name') }}: {{ __('Bank of Palestine') }}<br>
+            {{ __('Account holder') }}: {{ __('Aqar Platform') }}<br>
+            {{ __('Account number') }}: <b dir="ltr">0000-000000</b>
+        </p>
+
         <div class="form-actions" style="grid-column:1/-1">
             <button type="button" class="btn btn-primary" onclick="performStore()">{{ __('Save') }}</button>
         </div>
@@ -63,6 +78,18 @@ $navigation = [['label'=>'Overview','url'=>'/tenant','icon'=>'▦'], ['label'=>'
 <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
 <script src="{{ asset('js/crud.js') }}"></script>
 <script>
+    // إظهار رقم الحساب أو إخفاؤه
+        function showBankInfo() {
+        let method = document.getElementById('payment_method').value;
+        let message = document.getElementById('bank_info');
+
+        if (method === 'bank_transfer') {
+            message.style.display = 'block';   // أظهر
+        } else {
+            message.style.display = 'none';    // أخفي
+        }
+    }
+
     function performStore() {
         // أرقام الخدمات المأشر عليها
         let services = [];
@@ -70,6 +97,7 @@ $navigation = [['label'=>'Overview','url'=>'/tenant','icon'=>'▦'], ['label'=>'
 
         let data = {
             services: services,
+            payment_method: document.getElementById('payment_method').value,
             rental_period: document.getElementById('rental_period').value,
             start_date: document.getElementById('start_date').value,
             units: document.getElementById('units').value,

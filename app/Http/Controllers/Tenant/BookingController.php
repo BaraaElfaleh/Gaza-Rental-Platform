@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Tenant;
 
 use App\Http\Controllers\Controller;
 use App\Models\Booking;
+use App\Models\Payment;
 use App\Models\Property;
 use Illuminate\Http\Request;
 use Illuminate\Support\Carbon;
@@ -41,10 +42,12 @@ class BookingController extends Controller
             'units' => 'required|integer|min:1|max:365',
             'services' => 'nullable|array',
             'services.*' => 'integer',
+            'payment_method' => 'required|in:cash,bank_transfer',
         ], [], [
             'rental_period' => __('Rental period'),
             'start_date' => __('Start date'),
             'units' => __('Number of periods'),
+            'payment_method' => __('Payment method'),
         ]);
 
         if ($validator->fails()) {
@@ -108,6 +111,14 @@ class BookingController extends Controller
             foreach ($services as $service) {
                 $booking->services()->attach($service->id, ['unit_price' => $service->pivot->price]);
             }
+
+            // دفعة بانتظار تأكيد الأدمن
+            $payment = new Payment();
+            $payment->booking_id = $booking->id;
+            $payment->amount = $total;
+            $payment->payment_method = $request->get('payment_method');
+            $payment->status = 'pending';
+            $payment->save();
 
             return true;
         });

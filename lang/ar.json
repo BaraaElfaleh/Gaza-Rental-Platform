@@ -175,5 +175,12 @@
     "This rental period is not available.": "مدة الإيجار هاي مش متوفرة.",
     "No services for this property.": "ما في خدمات لهاد العقار.",
     "Discount on rent": "خصم على الإيجار",
-    "This property is already booked in these dates.": "العقار محجوز بهاي الفترة."
+    "This property is already booked in these dates.": "العقار محجوز بهاي الفترة.",
+    "bank_transfer": "تحويل بنكي",
+    "Transfer the amount to this account": "حوّل المبلغ على هاد الحساب",
+        "Bank name": "اسم البنك",
+    "Bank of Palestine": "بنك فلسطين",
+    "Account holder": "اسم صاحب الحساب",
+    "Aqar Platform": "منصة عقار",
+    "Account number": "رقم الحساب"
 }
