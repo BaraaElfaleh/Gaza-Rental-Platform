@@ -27,12 +27,14 @@ class DatabaseSeeder extends Seeder
             SliderSeeder::class,
             ServiceSeeder::class,
             PropertySeeder::class,
+            PropertyServiceSeeder::class,
             PropertyPriceSeeder::class,
             PromotionSeeder::class,
             AdSeeder::class,
             BookingSeeder::class,
             PaymentSeeder::class,
             ReviewSeeder::class,
+        
         ]);
     }
 }

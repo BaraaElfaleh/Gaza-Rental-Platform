@@ -134,5 +134,6 @@
     "View": "عرض",
     "Back": "رجوع",
     "This service is used in bookings and cannot be deleted.": "الخدمة مستخدمة في حجوزات ولا يمكن حذفها.",
-    "Something went wrong.": "حدث خطأ."
+    "Something went wrong.": "حدث خطأ.",
+    "This service is in use and cannot be deleted.": "الخدمة مستخدمة ولا يمكن حذفها.",
 }

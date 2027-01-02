@@ -3,8 +3,7 @@
 namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
-use Illuminate\Database\Eloquent\Relations\BelongsTo;
-use Illuminate\Database\Eloquent\Relations\HasMany;
+use Illuminate\Database\Eloquent\Relations\{BelongsTo, BelongsToMany, HasMany};
 
 class Property extends Model
 {
@@ -35,4 +34,11 @@ class Property extends Model
     {
         return $this->hasMany(Ad::class);
     }
+    public function services(): BelongsToMany
+    {
+    return $this->belongsToMany(Service::class, 'property_services')
+        ->using(PropertyService::class)
+        ->withPivot('price', 'is_available');
+    }
+ 
 }
