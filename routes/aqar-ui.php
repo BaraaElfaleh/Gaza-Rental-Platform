@@ -12,6 +12,7 @@ use App\Models\Property;
 use Illuminate\Http\Request;
 use App\Models\City;
 use App\Http\Controllers\Admin\BookingController;
+use App\Http\Controllers\Tenant\BookingController as TenantBookingController;
 use App\Http\Controllers\Admin\PaymentController;
 
 // Language switch
@@ -67,6 +68,8 @@ Route::middleware('auth')->group(function () {
 Route::middleware(['auth', 'role:tenant'])->group(function () {
     Route::view('/tenant', 'tenant.dashboard');
     Route::view('/tenant/bookings', 'tenant.bookings');
+    Route::get('/tenant/properties/{id}/book', [TenantBookingController::class, 'create']);
+    Route::post('/tenant/properties/{id}/book', [TenantBookingController::class, 'store']);
     Route::view('/tenant/booking/{id}', 'tenant.booking-show');
     Route::view('/tenant/payments', 'tenant.payments');
     Route::view('/tenant/favorites', 'tenant.favorites');
@@ -106,5 +109,7 @@ Route::middleware(['auth', 'role:admin'])->group(function () {
         foreach (['properties','agents','contacts','reports','settings'] as $page) {
             Route::view('/'.$page, 'admin.'.$page);
         }
+        
     });
 });
+Route::view('/dash', 'layouts.dashboard');

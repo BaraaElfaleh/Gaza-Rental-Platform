@@ -168,5 +168,8 @@
     "refunded": "مسترجعة",
     "A refunded payment cannot be changed.": "الدفعة المسترجعة لا يمكن تغييرها.",
     "Only a paid payment of a cancelled booking can be refunded.": "الاسترجاع فقط لدفعة مدفوعة وحجزها ملغي.",
-    "This booking was refunded and cannot be reactivated.": "هذا الحجز استُرجعت دفعته ولا يمكن تفعيله."
+    "This booking was refunded and cannot be reactivated.": "هذا الحجز استُرجعت دفعته ولا يمكن تفعيله.",
+    "Book now": "احجز الآن",
+    "Book property": "حجز عقار",
+    "Number of periods": "عدد الأيام أو الأشهر أو السنوات"
 }

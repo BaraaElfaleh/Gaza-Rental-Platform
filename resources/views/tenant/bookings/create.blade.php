@@ -1,0 +1,57 @@
+@extends('layouts.dashboard')
+@section('title', __('Book property').' | Aqar')
+@section('page_name', __('Book property'))
+
+@section('page')
+@php
+$workspace = 'Tenant';
+$roleLabel = 'Tenant';
+$navigation = [['label'=>'Overview','url'=>'/tenant','icon'=>'▦'], ['label'=>'My bookings','url'=>'/tenant/bookings','icon'=>'▣'], ['label'=>'Payments','url'=>'/tenant/payments','icon'=>'＄'], ['label'=>'Saved properties','url'=>'/tenant/favorites','icon'=>'♡'], ['label'=>'My reviews','url'=>'/tenant/reviews','icon'=>'☆'], ['label'=>'Profile','url'=>'/tenant/profile','icon'=>'♙']];
+@endphp
+
+<div class="panel">
+    <div class="panel-heading">
+        <h2>{{ $property->title }}</h2>
+        <a class="btn btn-outline" href="/properties/{{ $property->id }}">{{ __('Back') }}</a>
+    </div>
+
+    <form>
+        <label>{{ __('Rental period') }}
+            <select id="rental_period">
+                @foreach ($prices as $price)
+                    <option value="{{ $price->rental_period }}">
+                        {{ __(ucfirst($price->rental_period)) }} - ${{ number_format($price->price, 2) }}
+                    </option>
+                @endforeach
+            </select>
+        </label>
+
+        <label>{{ __('Start date') }}
+            <input type="date" id="start_date" min="{{ date('Y-m-d') }}">
+        </label>
+
+        <label>{{ __('Number of periods') }}
+            <input type="number" id="units" min="1" value="1">
+        </label>
+
+        <div class="form-actions" style="grid-column:1/-1">
+            <button type="button" class="btn btn-primary" onclick="performStore()">{{ __('Save') }}</button>
+        </div>
+    </form>
+</div>
+@endsection
+
+@push('scripts')
+<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+<script src="{{ asset('js/crud.js') }}"></script>
+<script>
+    function performStore() {
+        let data = {
+            rental_period: document.getElementById('rental_period').value,
+            start_date: document.getElementById('start_date').value,
+            units: document.getElementById('units').value,
+        };
+        store('/tenant/properties/{{ $property->id }}/book', data);
+    }
+</script>
+@endpush
