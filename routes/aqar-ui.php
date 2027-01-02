@@ -12,7 +12,9 @@ use App\Models\Property;
 use Illuminate\Http\Request;
 use App\Models\City;
 use App\Http\Controllers\Admin\BookingController;
+use App\Http\Controllers\Tenant\BookingController as TenantBookingController;
 use App\Http\Controllers\Admin\PaymentController;
+use App\Http\Controllers\Tenant\PaymentController as TenantPaymentController;
 
 // Language switch
 Route::get('/lang/{locale}', function (string $locale) {
@@ -66,9 +68,11 @@ Route::middleware('auth')->group(function () {
 // Tenant pages
 Route::middleware(['auth', 'role:tenant'])->group(function () {
     Route::view('/tenant', 'tenant.dashboard');
-    Route::view('/tenant/bookings', 'tenant.bookings');
-    Route::view('/tenant/booking/{id}', 'tenant.booking-show');
-    Route::view('/tenant/payments', 'tenant.payments');
+    Route::get('/tenant/bookings', [TenantBookingController::class, 'index']);
+    Route::get('/tenant/properties/{id}/book', [TenantBookingController::class, 'create']);
+    Route::post('/tenant/properties/{id}/book', [TenantBookingController::class, 'store']);
+    Route::get('/tenant/booking/{id}', [TenantBookingController::class, 'show']);
+    Route::get('/tenant/payments', [TenantPaymentController::class, 'index']);
     Route::view('/tenant/favorites', 'tenant.favorites');
     Route::view('/tenant/reviews', 'tenant.reviews');
     Route::get('/tenant/profile', [ProfileController::class, 'edit']);
@@ -106,5 +110,7 @@ Route::middleware(['auth', 'role:admin'])->group(function () {
         foreach (['properties','agents','contacts','reports','settings'] as $page) {
             Route::view('/'.$page, 'admin.'.$page);
         }
+        
     });
 });
+Route::view('/dash', 'layouts.dashboard');

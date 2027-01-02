@@ -46,7 +46,16 @@ class BookingController extends Controller
 
         $booking = Booking::findOrFail($id);
         $status = $request->get('status');
-
+        
+        // تفعيل حجز ملغي: لازم الفترة تكون لسا فاضية
+        if ($booking->status === 'cancelled' && $status !== 'cancelled'
+            && Booking::overlapping($booking->property_id, $booking->start_date, $booking->end_date)->exists()) {
+            return response()->json([
+                'icon' => 'error',
+                'title' => __('This property is already booked in these dates.'),
+            ], 400);
+        }
+        
         // الحجز اللي استرجع مصاريه ما برجع يتفعّل
         if ($status !== 'cancelled' && $booking->payments()->where('status', 'refunded')->exists()) {
             return response()->json([
