@@ -11,6 +11,7 @@ use App\Models\Slider;
 use App\Models\Property;
 use Illuminate\Http\Request;
 use App\Models\City;
+use App\Http\Controllers\Admin\BookingController;
 
 // Language switch
 Route::get('/lang/{locale}', function (string $locale) {
@@ -97,9 +98,10 @@ Route::middleware(['auth', 'role:admin'])->group(function () {
         Route::resource('sliders', SliderController::class)->except('show')->names('admin.sliders');
 
         Route::resource('services', ServiceController::class)->names('admin.services');
+        Route::resource('bookings', BookingController::class)->except(['create', 'store'])->names('admin.bookings');
 
         Route::view('/', 'admin.dashboard');
-        foreach (['properties','bookings','payments','agents','contacts','reports','settings'] as $page) {
+        foreach (['properties','payments','agents','contacts','reports','settings'] as $page) {
             Route::view('/'.$page, 'admin.'.$page);
         }
     });
