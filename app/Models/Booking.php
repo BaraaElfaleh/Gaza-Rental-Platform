@@ -23,6 +23,14 @@ class Booking extends Model
         ];
     }
 
+        // الحجوزات غير الملغية اللي بتتقاطع مع هاي الفترة على نفس العقار
+    public static function overlapping($propertyId, $start, $end)
+    {
+        return static::where('property_id', $propertyId)
+            ->where('status', '!=', 'cancelled')
+            ->whereDate('start_date', '<', $end)
+            ->whereDate('end_date', '>', $start);
+    }
     public function tenant(): BelongsTo
     {
         return $this->belongsTo(User::class, 'tenant_id');

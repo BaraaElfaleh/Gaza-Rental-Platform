@@ -7,6 +7,7 @@ use App\Models\Booking;
 use App\Models\Property;
 use Illuminate\Http\Request;
 use Illuminate\Support\Carbon;
+use Illuminate\Support\Facades\DB;
 
 class BookingController extends Controller
 {
@@ -19,7 +20,13 @@ class BookingController extends Controller
         // الأسعار العادية (يومي / شهري / سنوي)
         $prices = $property->prices->where('season_type', 'regular');
 
-        return view('tenant.bookings.create', compact('property', 'prices'));
+        // خدمات العقار المتاحة
+        $services = $this->availableServices($property);
+
+        // العرض الشغال اليوم (إذا في)
+        $promotion = $this->activePromotion($property);
+
+        return view('tenant.bookings.create', compact('property', 'prices', 'services', 'promotion'));
     }
 
     // حفظ الحجز
@@ -32,6 +39,8 @@ class BookingController extends Controller
             'rental_period' => 'required|in:daily,monthly,yearly',
             'start_date' => 'required|date|after_or_equal:today',
             'units' => 'required|integer|min:1|max:365',
+            'services' => 'nullable|array',
+            'services.*' => 'integer',
         ], [], [
             'rental_period' => __('Rental period'),
             'start_date' => __('Start date'),
@@ -62,20 +71,70 @@ class BookingController extends Controller
             'yearly' => $start->copy()->addYearsNoOverflow($units),
         };
 
-        $booking = new Booking();
-        $booking->tenant_id = auth()->id();
-        $booking->property_id = $property->id;
-        $booking->booking_date = now();
-        $booking->rental_period = $request->get('rental_period');
-        $booking->start_date = $start;
-        $booking->end_date = $end;
-        $booking->total_price = $price->price * $units;
-        $booking->status = 'pending';
-        $isSaved = $booking->save();
+        // الخدمات المختارة (بس من خدمات هاد العقار المتاحة)
+        $services = $this->availableServices($property)->whereIn('id', $request->get('services', []));
 
-        return response()->json([
-            'icon' => $isSaved ? 'success' : 'error',
-            'title' => $isSaved ? __('Saved successfully.') : __('Something went wrong.'),
-        ], $isSaved ? 201 : 400);
+        // العرض الشغال اليوم
+        $promotion = $this->activePromotion($property);
+
+        // السعر الكلي = الإيجار بعد الخصم + الخدمات
+        $rent = $price->price * $units;
+        $discount = $promotion ? $rent * $promotion->discount_percentage / 100 : 0;
+        $total = $rent - $discount + $services->sum('pivot.price');
+
+        // الحجز وخدماته بينحفظوا مع بعض أو ولا إشي
+        $isSaved = DB::transaction(function () use ($request, $property, $promotion, $services, $start, $end, $total) {
+            // قفل العقار عشان ما يحجز اتنين بنفس اللحظة
+            Property::whereKey($property->id)->lockForUpdate()->first();
+
+            // تضارب مع حجز تاني؟
+            if (Booking::overlapping($property->id, $start, $end)->exists()) {
+                return false;
+            }
+
+            $booking = new Booking();
+            $booking->tenant_id = auth()->id();
+            $booking->property_id = $property->id;
+            $booking->promotion_id = $promotion?->id;
+            $booking->booking_date = now();
+            $booking->rental_period = $request->get('rental_period');
+            $booking->start_date = $start;
+            $booking->end_date = $end;
+            $booking->total_price = $total;
+            $booking->status = 'pending';
+            $booking->save();
+
+            // الجدول الوسيط booking_services
+            foreach ($services as $service) {
+                $booking->services()->attach($service->id, ['unit_price' => $service->pivot->price]);
+            }
+
+            return true;
+        });
+
+        if (! $isSaved) {
+            return response()->json(['icon' => 'error', 'title' => __('This property is already booked in these dates.')], 400);
+        }
+
+        return response()->json(['icon' => 'success', 'title' => __('Saved successfully.')], 201);
+    }
+
+    // العرض الشغال اليوم (إذا في أكتر من واحد بناخد الأكبر)
+    private function activePromotion(Property $property)
+    {
+        return $property->promotions()
+            ->whereDate('start_date', '<=', today())
+            ->whereDate('end_date', '>=', today())
+            ->orderByDesc('discount_percentage')
+            ->first();
+    }
+
+    // خدمات العقار اللي متاحة وفعالة
+    private function availableServices(Property $property)
+    {
+        return $property->services()
+            ->wherePivot('is_available', true)
+            ->where('services.status', 1)
+            ->get();
     }
 }

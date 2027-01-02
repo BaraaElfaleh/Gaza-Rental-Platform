@@ -15,6 +15,12 @@ $navigation = [['label'=>'Overview','url'=>'/tenant','icon'=>'▦'], ['label'=>'
         <a class="btn btn-outline" href="/properties/{{ $property->id }}">{{ __('Back') }}</a>
     </div>
 
+    @if ($promotion)
+        <p class="status status-success">
+            {{ $promotion->title }}: {{ __('Discount on rent') }} {{ (float) $promotion->discount_percentage }}%
+        </p>
+    @endif
+
     <form>
         <label>{{ __('Rental period') }}
             <select id="rental_period">
@@ -34,6 +40,18 @@ $navigation = [['label'=>'Overview','url'=>'/tenant','icon'=>'▦'], ['label'=>'
             <input type="number" id="units" min="1" value="1">
         </label>
 
+        <div style="grid-column:1/-1">
+            <h3>{{ __('Services') }}</h3>
+            @forelse ($services as $service)
+                <label style="display:flex; gap:8px; align-items:center">
+                    <input type="checkbox" class="service" value="{{ $service->id }}" style="width:auto">
+                    {{ $service->name }} - ${{ number_format($service->pivot->price, 2) }}
+                </label>
+            @empty
+                <p class="muted">{{ __('No services for this property.') }}</p>
+            @endforelse
+        </div>
+
         <div class="form-actions" style="grid-column:1/-1">
             <button type="button" class="btn btn-primary" onclick="performStore()">{{ __('Save') }}</button>
         </div>
@@ -46,7 +64,12 @@ $navigation = [['label'=>'Overview','url'=>'/tenant','icon'=>'▦'], ['label'=>'
 <script src="{{ asset('js/crud.js') }}"></script>
 <script>
     function performStore() {
+        // أرقام الخدمات المأشر عليها
+        let services = [];
+        document.querySelectorAll('.service:checked').forEach((box) => services.push(box.value));
+
         let data = {
+            services: services,
             rental_period: document.getElementById('rental_period').value,
             start_date: document.getElementById('start_date').value,
             units: document.getElementById('units').value,

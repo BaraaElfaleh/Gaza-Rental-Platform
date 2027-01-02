@@ -171,5 +171,9 @@
     "This booking was refunded and cannot be reactivated.": "هذا الحجز استُرجعت دفعته ولا يمكن تفعيله.",
     "Book now": "احجز الآن",
     "Book property": "حجز عقار",
-    "Number of periods": "عدد الأيام أو الأشهر أو السنوات"
+    "Number of periods": "عدد الأيام أو الأشهر أو السنوات",
+    "This rental period is not available.": "مدة الإيجار هاي مش متوفرة.",
+    "No services for this property.": "ما في خدمات لهاد العقار.",
+    "Discount on rent": "خصم على الإيجار",
+    "This property is already booked in these dates.": "العقار محجوز بهاي الفترة."
 }
