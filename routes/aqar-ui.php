@@ -12,6 +12,7 @@ use App\Models\Property;
 use Illuminate\Http\Request;
 use App\Models\City;
 use App\Http\Controllers\Admin\BookingController;
+use App\Http\Controllers\Admin\PaymentController;
 
 // Language switch
 Route::get('/lang/{locale}', function (string $locale) {
@@ -99,9 +100,10 @@ Route::middleware(['auth', 'role:admin'])->group(function () {
 
         Route::resource('services', ServiceController::class)->names('admin.services');
         Route::resource('bookings', BookingController::class)->except(['create', 'store'])->names('admin.bookings');
+        Route::resource('payments', PaymentController::class)->only(['index', 'show', 'edit', 'update'])->names('admin.payments');
 
         Route::view('/', 'admin.dashboard');
-        foreach (['properties','payments','agents','contacts','reports','settings'] as $page) {
+        foreach (['properties','agents','contacts','reports','settings'] as $page) {
             Route::view('/'.$page, 'admin.'.$page);
         }
     });

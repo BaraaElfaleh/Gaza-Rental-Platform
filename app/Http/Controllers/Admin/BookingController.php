@@ -5,6 +5,7 @@ namespace App\Http\Controllers\Admin;
 use App\Http\Controllers\Controller;
 use App\Models\Booking;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\DB;
 
 class BookingController extends Controller
 {
@@ -44,12 +45,37 @@ class BookingController extends Controller
         }
 
         $booking = Booking::findOrFail($id);
-        $booking->status = $request->get('status');
-        $isSaved = $booking->save();
+        $status = $request->get('status');
 
-        if (! $isSaved) {
-            return response()->json(['icon' => 'error', 'title' => __('Something went wrong.')], 400);
+        // الحجز اللي استرجع مصاريه ما برجع يتفعّل
+        if ($status !== 'cancelled' && $booking->payments()->where('status', 'refunded')->exists()) {
+            return response()->json([
+                'icon' => 'error',
+                'title' => __('This booking was refunded and cannot be reactivated.'),
+            ], 400);
         }
+
+        // حجز مدفوع ما برجع قيد الانتظار
+        if ($status === 'pending' && $booking->payments()->where('status', 'paid')->exists()) {
+            return response()->json([
+                'icon' => 'error',
+                'title' => __('This booking is paid. Change the payment status first.'),
+            ], 400);
+        }
+
+        DB::transaction(function () use ($booking, $status) {
+            $wasCancelled = $booking->status === 'cancelled';
+            $booking->status = $status;
+            $booking->save();
+
+            // إلغاء الحجز بيفشّل الدفعات المعلقة
+            if ($status === 'cancelled') {
+                $booking->payments()->where('status', 'pending')->update(['status' => 'failed']);
+            } elseif ($wasCancelled) {
+                // إرجاع الحجز بيرجّع دفعاته الفاشلة للانتظار
+                $booking->payments()->where('status', 'failed')->update(['status' => 'pending']);
+            }
+        });
 
         return response()->json(['redirect' => route('admin.bookings.index')]);
     }
