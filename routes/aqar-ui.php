@@ -67,10 +67,10 @@ Route::middleware('auth')->group(function () {
 // Tenant pages
 Route::middleware(['auth', 'role:tenant'])->group(function () {
     Route::view('/tenant', 'tenant.dashboard');
-    Route::view('/tenant/bookings', 'tenant.bookings');
+    Route::get('/tenant/bookings', [TenantBookingController::class, 'index']);
     Route::get('/tenant/properties/{id}/book', [TenantBookingController::class, 'create']);
     Route::post('/tenant/properties/{id}/book', [TenantBookingController::class, 'store']);
-    Route::view('/tenant/booking/{id}', 'tenant.booking-show');
+    Route::get('/tenant/booking/{id}', [TenantBookingController::class, 'show']);
     Route::view('/tenant/payments', 'tenant.payments');
     Route::view('/tenant/favorites', 'tenant.favorites');
     Route::view('/tenant/reviews', 'tenant.reviews');

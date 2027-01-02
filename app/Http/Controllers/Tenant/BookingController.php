@@ -12,6 +12,29 @@ use Illuminate\Support\Facades\DB;
 
 class BookingController extends Controller
 {
+    // حجوزاتي
+    public function index()
+    {
+        // بس حجوزات المستأجر اللي مسجل دخول
+        $bookings = Booking::with('property')
+            ->where('tenant_id', auth()->id())
+            ->orderBy('id', 'desc') // id الحجز
+            ->paginate(10);
+
+        return view('tenant.bookings', compact('bookings'));
+    }
+
+    // تفاصيل حجز واحد
+    public function show($id)
+    {
+        // إذا الحجز مش إلي بيطلع 404
+        $booking = Booking::with('property', 'services', 'promotion', 'payments')
+            ->where('tenant_id', auth()->id())
+            ->findOrFail($id);
+
+        return view('tenant.booking-show', compact('booking'));
+    }
+
     // صفحة نموذج الحجز
     public function create($id)
     {

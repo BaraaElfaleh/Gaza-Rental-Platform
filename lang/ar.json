@@ -178,9 +178,12 @@
     "This property is already booked in these dates.": "العقار محجوز بهاي الفترة.",
     "bank_transfer": "تحويل بنكي",
     "Transfer the amount to this account": "حوّل المبلغ على هاد الحساب",
-        "Bank name": "اسم البنك",
+    "Bank name": "اسم البنك",
     "Bank of Palestine": "بنك فلسطين",
     "Account holder": "اسم صاحب الحساب",
     "Aqar Platform": "منصة عقار",
-    "Account number": "رقم الحساب"
+    "Account number": "رقم الحساب",
+    "Payment": "الدفعة",
+    "My bookings": "حجوزاتي",
+    "You have no bookings yet.": "ما عندك حجوزات لسا."
 }
