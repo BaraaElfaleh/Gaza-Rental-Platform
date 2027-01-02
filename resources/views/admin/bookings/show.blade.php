@@ -4,7 +4,7 @@
 @section('panel')
 <div class="panel-heading">
     <h2>{{ __('Booking details') }}</h2>
-    <a class="btn btn-outline" href="{{ route('admin.bookings.index') }}">{{ __('Back') }}</a>
+    <a class="btn btn-outline" href="{{ url()->previous() }}">{{ __('Back') }}</a>
 </div>
 
 <div class="table-scroll">

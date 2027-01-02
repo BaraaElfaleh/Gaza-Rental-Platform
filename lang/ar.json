@@ -151,5 +151,22 @@
     "Price": "السعر",
     "This booking has payments and cannot be deleted.": "لا يمكن حذف حجز عليه دفعات.",
     "Promotion": "العرض",
-    "Service": "الخدمة"
+    "Service": "الخدمة",
+    "Payments": "الدفعات",
+    "Payments list": "جدول الدفعات",
+    "Payment details": "تفاصيل الدفعة",
+    "Edit payment": "تعديل الدفعة",
+    "Booking": "الحجز",
+    "Amount": "المبلغ",
+    "Payment method": "طريقة الدفع",
+    "Paid at": "تاريخ الدفع",
+    "paid": "مدفوعة",
+    "failed": "فشلت",
+    "cash": "نقدًا",
+    "This booking is cancelled. Reactivate it first.": "الحجز ملغي، رجّعه أول.",
+    "This booking is paid. Change the payment status first.": "الحجز مدفوع، غيّر حالة الدفعة أول.",
+    "refunded": "مسترجعة",
+    "A refunded payment cannot be changed.": "الدفعة المسترجعة لا يمكن تغييرها.",
+    "Only a paid payment of a cancelled booking can be refunded.": "الاسترجاع فقط لدفعة مدفوعة وحجزها ملغي.",
+    "This booking was refunded and cannot be reactivated.": "هذا الحجز استُرجعت دفعته ولا يمكن تفعيله."
 }
