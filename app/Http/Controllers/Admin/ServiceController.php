@@ -98,13 +98,12 @@ class ServiceController extends Controller
     public function destroy($id)
     {
         $service = Service::findOrFail($id);
-
-        if ($service->bookings()->exists()) {
-            return response()->json([
-                'icon' => 'error',
-                'title' => __('This service is used in bookings and cannot be deleted.'),
-            ], 400);
-        }
+if ($service->bookings()->exists() || $service->properties()->exists()) {
+    return response()->json([
+        'icon' => 'error',
+        'title' => __('This service is in use and cannot be deleted.'),
+    ], 400);
+}
 
         $service->delete();
 
